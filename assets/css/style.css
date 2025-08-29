@@ -1,0 +1,222 @@
+* {
+    margin: 0;
+    padding: 0;
+
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: rgb(255, 255, 255);
+    color: #333;
+}
+
+.layout {
+    display: grid;
+    grid-template-areas:
+        "header"
+        "filter"
+        "store"
+        "footer";
+    grid-template-rows: auto auto 1fr auto;
+    min-height: 100vh;
+}
+
+header {
+    background: #006cbd;
+    color: white;
+    padding: 1rem;
+    grid-area: header;
+}
+
+.logo {
+    font-size: medium;
+
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar .logo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.aside {
+    display: none;
+    list-style: none;
+    gap: 1rem;
+}
+
+.menu-toggle {
+    background: none;
+    border: none;
+    color: white;
+}
+
+.filter {
+    grid-area: filter;
+    background: #f5f5f5;
+    color: black;
+    padding: 1rem;
+    border-bottom: 1px solid gainsboro;
+    text-align: center;
+}
+
+.filter label {
+    display: block;
+}
+
+.filter select {
+    padding: 5px 70% 5px 5px;
+    text-align: left;
+    border-radius: 2px;
+}
+
+.store {
+    grid-area: store;
+}
+
+.vehicles {
+    /* grid-area: store; */
+    background: white;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1rem;
+    justify-content: center;
+}
+
+.card {
+    background: white;
+    color: #333;
+    padding: 1rem;
+    box-shadow: 0 2px 5px;
+    width: 250px;
+    height: 320px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card img {
+    max-width: 250px;
+    height: 100%;
+    object-fit: contain;
+}
+
+.cardInfo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 10%;
+}
+
+.cardInfo button {
+    background: #006cbd;
+    color: white;
+    border: none;
+    padding: 8px;
+    margin-top: 0.5rem;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100px;
+}
+
+.pages {
+    display: flex;
+    justify-content: center;
+    margin: 2rem;
+}
+
+.pages a {
+    color: #006cbd;
+    padding: 8px 12px;
+    margin: 3px;
+    text-decoration: none;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+
+footer {
+    grid-area: footer;
+    background: #00295f;
+    color: white;
+    text-align: center;
+    padding: 1rem;
+    font-size: 10px;
+}
+
+.Redes {
+    font-size: 1.4rem;
+}
+
+@media (min-width: 576px) {
+    .layout {
+        grid-template-areas:
+            "header filter"
+            "header store"
+            "footer store";
+        grid-template-columns: 208px 1fr;
+    }
+
+    .logo {
+        font-size: 20px;
+        margin-top: 10PX;
+    }
+
+    .menu-toggle {
+        display: none;
+    }
+
+    .aside {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+        margin-top: 50px;
+        font-size: 14px;
+    }
+
+    .aside li a {
+        color: white;
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+    .store {
+        display: flex;
+        flex-direction: column;
+        width: 90%;
+        flex-wrap: wrap;
+        margin-left: 5%;
+        margin-top: 2vh;
+
+    }
+
+    .vehicles {
+        display: flex;
+        overflow-y: scroll;
+        flex-wrap: wrap;
+        gap: 1rem;
+        padding: 1rem;
+        justify-content: center;
+        height: 67vh;
+    }
+
+    .card {
+        max-width: 250px;
+        margin-top: 10px;
+    }
+
+    .pages {
+        margin: 30px;
+    }
+
+
+}
